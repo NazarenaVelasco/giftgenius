@@ -1,0 +1,2287 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GiftGenius | Encuentra el regalo perfecto en segundos</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      /* ── ESTRUCTURA PRINCIPAL: FOOTER SIEMPRE AL FINAL ── */
+      html,
+      body {
+        height: 100%;
+      }
+
+      body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+        color: #1a1a2e;
+        background-color: #fefaf5;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+
+      /* Contenedor principal que empuja el footer hacia abajo */
+      .main-content {
+        flex: 1;
+      }
+
+      /* ── HEADER ── */
+      header {
+        background-color: #fff;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+      nav {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 1rem 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .logo {
+        font-size: 1.8rem;
+        font-weight: bold;
+        color: #e07a5f;
+      }
+      .logo span {
+        color: #3d5a80;
+        font-weight: normal;
+      }
+      .nav-links {
+        display: flex;
+        gap: 2rem;
+        list-style: none;
+      }
+      .nav-links a {
+        text-decoration: none;
+        color: #1a1a2e;
+        font-weight: 500;
+        transition: color 0.3s;
+        cursor: pointer;
+      }
+      .nav-links a:hover {
+        color: #e07a5f;
+      }
+
+      /* ── BUTTONS ── */
+      .btn-primary {
+        background-color: #e07a5f;
+        color: white;
+        padding: 0.8rem 2rem;
+        border: none;
+        border-radius: 50px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.3s;
+        text-decoration: none;
+        display: inline-block;
+      }
+      .btn-primary:hover {
+        background-color: #c05d3f;
+      }
+      .btn-secondary {
+        background-color: #3d5a80;
+        color: white;
+        padding: 0.7rem 1.5rem;
+        border: none;
+        border-radius: 50px;
+        font-size: 1rem;
+        font-weight: 500;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+      }
+
+      /* ── PAGES ── */
+      .page {
+        display: none;
+      }
+      .page.active {
+        display: block;
+      }
+
+      /* ── HERO ── */
+      .hero {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 4rem 2rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 3rem;
+      }
+      .hero-content {
+        flex: 1;
+        min-width: 280px;
+      }
+      .hero-content h1 {
+        font-size: 2.8rem;
+        color: #3d5a80;
+        margin-bottom: 1rem;
+        line-height: 1.2;
+      }
+      .hero-content p {
+        font-size: 1.2rem;
+        color: #4a4a6a;
+        margin-bottom: 2rem;
+      }
+      .hero-image {
+        flex: 1;
+        text-align: center;
+        min-width: 280px;
+      }
+      /* ESTILO CORREGIDO DEL HERO VISUAL */
+      .hero-image .hero-visual {
+        background: linear-gradient(135deg, #fde8e1 0%, #e8f0f8 100%);
+        border-radius: 30px;
+        padding: 3rem 1.5rem;
+        text-align: center;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+      }
+      .hero-icon {
+        font-size: 5rem;
+        display: block;
+        margin-bottom: 1rem;
+      }
+      .hero-main-text {
+        font-size: 1.6rem;
+        font-weight: 700;
+        color: #3d5a80;
+        line-height: 1.3;
+        margin-bottom: 0.5rem;
+      }
+      .hero-sub-text {
+        font-size: 1rem;
+        color: #5a6e8a;
+        font-weight: 500;
+      }
+
+      /* ── HOW IT WORKS ── */
+      .how-it-works {
+        background-color: #fff;
+        padding: 4rem 2rem;
+        text-align: center;
+      }
+      .how-it-works h2 {
+        font-size: 2.2rem;
+        color: #3d5a80;
+        margin-bottom: 2rem;
+      }
+      .steps {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2rem;
+        justify-content: center;
+      }
+      .step {
+        flex: 1;
+        min-width: 200px;
+        padding: 1.5rem;
+        background-color: #fefaf5;
+        border-radius: 16px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      }
+      .step-number {
+        width: 50px;
+        height: 50px;
+        background-color: #e07a5f;
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        font-weight: bold;
+        margin: 0 auto 1rem;
+      }
+      .step h3 {
+        margin-bottom: 0.5rem;
+        color: #3d5a80;
+      }
+
+      /* ── BENEFITS ── */
+      .benefits {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 4rem 2rem;
+      }
+      .benefits h2 {
+        text-align: center;
+        font-size: 2rem;
+        color: #3d5a80;
+        margin-bottom: 2rem;
+      }
+      .benefits-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2rem;
+        justify-content: center;
+      }
+      .benefit-card {
+        flex: 1;
+        min-width: 200px;
+        text-align: center;
+        padding: 1.5rem;
+        background-color: white;
+        border-radius: 16px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      }
+      .benefit-card .emoji {
+        font-size: 2.5rem;
+        margin-bottom: 0.5rem;
+      }
+      .benefit-card h3 {
+        color: #e07a5f;
+        margin-bottom: 0.5rem;
+      }
+
+      /* ── CTA ── */
+      .cta-section {
+        background-color: #3d5a80;
+        color: white;
+        text-align: center;
+        padding: 4rem 2rem;
+        border-radius: 20px;
+        max-width: 1000px;
+        margin: 2rem auto;
+      }
+      .cta-section h2 {
+        margin-bottom: 1rem;
+      }
+      .cta-section .btn-primary {
+        background-color: #e07a5f;
+        margin-top: 1rem;
+      }
+
+      /* ── FOOTER ── */
+      footer {
+        background-color: #1a1a2e;
+        color: #aaa;
+        text-align: center;
+        padding: 2rem;
+        width: 100%;
+        margin-top: 2rem;
+      }
+      footer a {
+        color: #e07a5f;
+        text-decoration: none;
+        cursor: pointer;
+      }
+
+      /* ── QUIZ PAGE ── */
+      .quiz-page-wrap {
+        max-width: 680px;
+        margin: 0 auto;
+        padding: 3rem 2rem;
+      }
+      .quiz-page-title {
+        text-align: center;
+        margin-bottom: 2.5rem;
+      }
+      .quiz-page-title h1 {
+        font-size: 2rem;
+        color: #3d5a80;
+        margin-bottom: 0.5rem;
+      }
+      .quiz-page-title p {
+        color: #4a4a6a;
+        font-size: 1.05rem;
+      }
+
+      /* ── QUIZ WIDGET ── */
+      .progress-bar-bg {
+        height: 5px;
+        background: #e8e0d8;
+        border-radius: 3px;
+        margin-bottom: 2rem;
+      }
+      .progress-bar-fill {
+        height: 5px;
+        background: #e07a5f;
+        border-radius: 3px;
+        transition: width 0.4s ease;
+      }
+      .step-label {
+        font-size: 13px;
+        color: #888;
+        margin-bottom: 0.5rem;
+      }
+      .quiz-question {
+        font-size: 1.4rem;
+        font-weight: 600;
+        color: #3d5a80;
+        margin-bottom: 1.5rem;
+        line-height: 1.35;
+      }
+
+      .options-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: 12px;
+      }
+      .quiz-opt {
+        background: #fff;
+        border: 1.5px solid #e0d8d0;
+        border-radius: 14px;
+        padding: 1rem;
+        cursor: pointer;
+        font-size: 0.95rem;
+        color: #1a1a2e;
+        text-align: left;
+        transition: border-color 0.15s, background 0.15s, transform 0.1s;
+        font-family: inherit;
+      }
+      .quiz-opt:hover {
+        border-color: #e07a5f;
+        background: #fef5f2;
+        transform: translateY(-1px);
+      }
+      .quiz-opt.selected {
+        border: 2px solid #e07a5f;
+        background: #fde8e1;
+        color: #7a2a15;
+        font-weight: 600;
+      }
+      .quiz-opt .opt-icon {
+        font-size: 1.6rem;
+        display: block;
+        margin-bottom: 6px;
+      }
+
+      .quiz-nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 1.5rem;
+      }
+      .quiz-btn-back {
+        background: transparent;
+        border: 1.5px solid #ccc;
+        border-radius: 50px;
+        padding: 0.6rem 1.4rem;
+        font-size: 0.95rem;
+        cursor: pointer;
+        color: #555;
+        font-family: inherit;
+        transition: border-color 0.2s;
+      }
+      .quiz-btn-back:hover {
+        border-color: #3d5a80;
+        color: #3d5a80;
+      }
+      .quiz-btn-back:disabled {
+        opacity: 0.3;
+        cursor: default;
+      }
+      .quiz-btn-next {
+        background: #e07a5f;
+        color: white;
+        border: none;
+        border-radius: 50px;
+        padding: 0.7rem 1.8rem;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        font-family: inherit;
+        transition: background 0.2s;
+      }
+      .quiz-btn-next:hover {
+        background: #c05d3f;
+      }
+      .quiz-btn-next:disabled {
+        background: #e0b8ad;
+        cursor: default;
+      }
+
+      /* ── LOADING ── */
+      .loading-wrap {
+        text-align: center;
+        padding: 3rem 0;
+      }
+      .loading-wrap h3 {
+        color: #3d5a80;
+        font-size: 1.2rem;
+        margin-bottom: 0.4rem;
+      }
+      .loading-wrap p {
+        color: #888;
+        font-size: 0.95rem;
+        margin-bottom: 1.5rem;
+      }
+      .dots {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+      }
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #e07a5f;
+        animation: bounce 0.9s infinite ease-in-out;
+      }
+      .dot:nth-child(2) {
+        animation-delay: 0.15s;
+      }
+      .dot:nth-child(3) {
+        animation-delay: 0.3s;
+      }
+      @keyframes bounce {
+        0%,
+        80%,
+        100% {
+          transform: scale(0.6);
+          opacity: 0.4;
+        }
+        40% {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+
+      /* ── RESULTS ── */
+      .result-header {
+        text-align: center;
+        margin-bottom: 2rem;
+      }
+      .result-header h2 {
+        font-size: 1.6rem;
+        color: #3d5a80;
+        margin-bottom: 0.4rem;
+      }
+      .result-header p {
+        color: #4a4a6a;
+        font-size: 1rem;
+      }
+      .result-card {
+        background: #fff;
+        border: 1.5px solid #e8e0d8;
+        border-radius: 16px;
+        padding: 1.4rem;
+        margin-bottom: 14px;
+      }
+      .result-card .tag {
+        display: inline-block;
+        font-size: 11px;
+        background: #fde8e1;
+        color: #b04a2a;
+        border-radius: 50px;
+        padding: 3px 12px;
+        margin-bottom: 10px;
+        font-weight: 500;
+      }
+      .result-card h3 {
+        font-size: 1.05rem;
+        color: #1a1a2e;
+        margin-bottom: 6px;
+      }
+      .result-card p {
+        font-size: 0.9rem;
+        color: #555;
+        margin-bottom: 10px;
+        line-height: 1.6;
+      }
+      .result-card-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .result-price {
+        font-size: 1rem;
+        font-weight: 600;
+        color: #e07a5f;
+      }
+      .btn-buy {
+        background: #3d5a80;
+        color: white;
+        border: none;
+        border-radius: 50px;
+        padding: 0.5rem 1.2rem;
+        font-size: 0.85rem;
+        font-weight: 600;
+        cursor: pointer;
+        font-family: inherit;
+        transition: background 0.2s;
+      }
+      .btn-buy:hover {
+        background: #2c4060;
+      }
+      .result-restart {
+        text-align: center;
+        margin-top: 1.5rem;
+      }
+      .btn-restart {
+        background: transparent;
+        border: 1.5px solid #3d5a80;
+        color: #3d5a80;
+        border-radius: 50px;
+        padding: 0.7rem 1.8rem;
+        font-size: 0.95rem;
+        cursor: pointer;
+        font-family: inherit;
+        transition: background 0.2s, color 0.2s;
+      }
+      .btn-restart:hover {
+        background: #3d5a80;
+        color: white;
+      }
+
+      /* ── BLOG PAGE ── */
+      .content-page {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 3rem 2rem;
+      }
+      .content-page h1 {
+        font-size: 2rem;
+        color: #3d5a80;
+        margin-bottom: 0.5rem;
+      }
+      .content-page .subtitle {
+        color: #888;
+        margin-bottom: 2.5rem;
+        font-size: 1rem;
+      }
+      .blog-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 1.5rem;
+      }
+      .blog-card {
+        background: white;
+        border-radius: 16px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        overflow: hidden;
+        cursor: pointer;
+        transition: transform 0.2s;
+      }
+      .blog-card:hover {
+        transform: translateY(-3px);
+      }
+      .blog-card-img {
+        background: linear-gradient(135deg, #fde8e1, #e8f0f8);
+        height: 130px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3rem;
+      }
+      .blog-card-body {
+        padding: 1rem;
+      }
+      .blog-tag {
+        font-size: 11px;
+        background: #fde8e1;
+        color: #b04a2a;
+        border-radius: 50px;
+        padding: 2px 10px;
+        display: inline-block;
+        margin-bottom: 8px;
+      }
+      .blog-card-body h3 {
+        font-size: 0.95rem;
+        color: #1a1a2e;
+        margin-bottom: 6px;
+        line-height: 1.4;
+      }
+      .blog-card-body p {
+        font-size: 0.82rem;
+        color: #666;
+      }
+
+      /* ── COMERCIOS PAGE ── */
+      .comercios-hero {
+        background: linear-gradient(135deg, #3d5a80 0%, #2c4060 100%);
+        color: white;
+        text-align: center;
+        padding: 4rem 2rem;
+      }
+      .comercios-hero h1 {
+        font-size: 2.2rem;
+        margin-bottom: 1rem;
+      }
+      .comercios-hero p {
+        font-size: 1.1rem;
+        opacity: 0.9;
+        max-width: 600px;
+        margin: 0 auto 2rem;
+      }
+      .comercios-benefits {
+        max-width: 900px;
+        margin: 3rem auto;
+        padding: 0 2rem;
+      }
+      .comercios-benefits h2 {
+        text-align: center;
+        color: #3d5a80;
+        margin-bottom: 2rem;
+        font-size: 1.6rem;
+      }
+      .comercios-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 1.5rem;
+      }
+      .comercio-card {
+        background: white;
+        border-radius: 16px;
+        padding: 1.5rem;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        text-align: center;
+      }
+      .comercio-card .icon {
+        font-size: 2.5rem;
+        margin-bottom: 0.8rem;
+      }
+      .comercio-card h3 {
+        color: #3d5a80;
+        margin-bottom: 0.4rem;
+        font-size: 1rem;
+      }
+      .comercio-card p {
+        font-size: 0.88rem;
+        color: #666;
+      }
+      .form-section {
+        max-width: 600px;
+        margin: 3rem auto;
+        padding: 0 2rem;
+      }
+      .form-section h2 {
+        color: #3d5a80;
+        margin-bottom: 1.5rem;
+        text-align: center;
+      }
+      .form-group {
+        margin-bottom: 1.2rem;
+      }
+      .form-group label {
+        display: block;
+        font-size: 0.9rem;
+        color: #444;
+        margin-bottom: 6px;
+        font-weight: 500;
+      }
+      .form-group input,
+      .form-group select,
+      .form-group textarea {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border: 1.5px solid #e0d8d0;
+        border-radius: 10px;
+        font-size: 0.95rem;
+        font-family: inherit;
+        background: white;
+        color: #1a1a2e;
+        transition: border-color 0.2s;
+      }
+      .form-group input:focus,
+      .form-group select:focus,
+      .form-group textarea:focus {
+        outline: none;
+        border-color: #e07a5f;
+      }
+      .form-submit {
+        width: 100%;
+        padding: 0.9rem;
+        background: #e07a5f;
+        color: white;
+        border: none;
+        border-radius: 50px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        font-family: inherit;
+        transition: background 0.2s;
+        margin-top: 0.5rem;
+      }
+      .form-submit:hover {
+        background: #c05d3f;
+      }
+
+      /* ── FAQ PAGE ── */
+      .faq-wrap {
+        max-width: 700px;
+        margin: 3rem auto;
+        padding: 0 2rem;
+      }
+      .faq-wrap h1 {
+        color: #3d5a80;
+        margin-bottom: 0.5rem;
+        font-size: 2rem;
+      }
+      .faq-wrap .subtitle {
+        color: #888;
+        margin-bottom: 2rem;
+      }
+      .faq-item {
+        border-bottom: 1px solid #e8e0d8;
+        padding: 1.2rem 0;
+      }
+      .faq-q {
+        font-weight: 600;
+        color: #1a1a2e;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.97rem;
+      }
+      .faq-q:hover {
+        color: #e07a5f;
+      }
+      .faq-a {
+        font-size: 0.9rem;
+        color: #555;
+        margin-top: 0.6rem;
+        line-height: 1.7;
+        display: none;
+      }
+      .faq-a.open {
+        display: block;
+      }
+      .faq-arrow {
+        transition: transform 0.2s;
+        font-size: 0.8rem;
+        color: #888;
+      }
+      .faq-arrow.open {
+        transform: rotate(180deg);
+      }
+
+      /* ── RESPONSIVE ── */
+      @media (max-width: 768px) {
+        nav {
+          flex-direction: column;
+          gap: 1rem;
+        }
+        .nav-links {
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: 1rem;
+        }
+        .hero-content h1 {
+          font-size: 2rem;
+        }
+        .quiz-question {
+          font-size: 1.2rem;
+        }
+        .hero-image .hero-visual {
+          padding: 2rem 1rem;
+        }
+        .hero-main-text {
+          font-size: 1.3rem;
+        }
+        .hero-icon {
+          font-size: 3.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header>
+      <nav>
+        <div class="logo">Gift<span>Genius</span></div>
+        <ul class="nav-links">
+          <li><a onclick="showPage('home')">Inicio</a></li>
+          <li><a onclick="showPage('quiz')">El Quiz</a></li>
+          <li><a onclick="showPage('blog')">Blog</a></li>
+          <li><a onclick="showPage('comercios')">Para Comercios</a></li>
+          <li><a onclick="showPage('faq')">FAQ</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL (flex:1 para empujar footer) -->
+    <div class="main-content">
+      <!-- ══════════ HOME ══════════ -->
+      <div id="page-home" class="page active">
+        <main>
+          <section class="hero">
+            <div class="hero-content">
+              <h1>¿No sabés qué regalar?<br />Nosotros sí. 🎁</h1>
+              <p>
+                Respondé 5 preguntas y recibí recomendaciones personalizadas con
+                productos disponibles en comercios cerca tuyo. Rápido, gratis y
+                sin registro.
+              </p>
+              <a onclick="showPage('quiz')" class="btn-primary"
+                >✨ Empezar el quiz →</a
+              >
+            </div>
+            <div class="hero-image">
+              <!-- HERO VISUAL CORREGIDO: texto integrado y visible -->
+              <div class="hero-visual">
+                <span class="hero-icon">🎯</span>
+                <div class="hero-main-text">
+                  El regalo perfecto,<br />en 5 preguntas
+                </div>
+                <div class="hero-sub-text">
+                  Respuesta garantizada en 60 segundos
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="how-it-works">
+            <h2>📦 Cómo funciona GiftGenius</h2>
+            <div class="steps">
+              <div class="step">
+                <div class="step-number">1</div>
+                <h3>Respondé 5 preguntas</h3>
+                <p>
+                  Edad, relación, ocasión, gustos y tipo de persona. Menos de 1
+                  minuto.
+                </p>
+              </div>
+              <div class="step">
+                <div class="step-number">2</div>
+                <h3>Recibí sugerencias únicas</h3>
+                <p>
+                  Te mostramos 3 a 5 regalos ideales, con precio y comercio
+                  local disponible.
+                </p>
+              </div>
+              <div class="step">
+                <div class="step-number">3</div>
+                <h3>Comprá sin vueltas</h3>
+                <p>
+                  Hacé clic en "Comprar" y completás el pago directamente en el
+                  comercio.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section class="benefits">
+            <h2>🌟 Por qué nos eligen</h2>
+            <div class="benefits-grid">
+              <div class="benefit-card">
+                <div class="emoji">⚡</div>
+                <h3>Rápido</h3>
+                <p>Soluciones en menos de 60 segundos. Sin vueltas.</p>
+              </div>
+              <div class="benefit-card">
+                <div class="emoji">🎯</div>
+                <h3>Personalizado</h3>
+                <p>Recomendaciones únicas para cada persona y ocasión.</p>
+              </div>
+              <div class="benefit-card">
+                <div class="emoji">🏪</div>
+                <h3>Comercio local</h3>
+                <p>Productos disponibles cerca tuyo. Nada de esperar envíos.</p>
+              </div>
+              <div class="benefit-card">
+                <div class="emoji">💰</div>
+                <h3>Sin costo</h3>
+                <p>El servicio es gratis para vos. Pagás solo el regalo.</p>
+              </div>
+            </div>
+          </section>
+
+          <div class="cta-section">
+            <h2>🎯 ¡Probá GiftGenius ahora!</h2>
+            <p>
+              Dejá de dar vueltas. Encontrá el regalo perfecto en 5 preguntas.
+            </p>
+            <a onclick="showPage('quiz')" class="btn-primary"
+              >🤔 Quiero ideas →</a
+            >
+          </div>
+        </main>
+      </div>
+
+      <!-- ══════════ QUIZ ══════════ -->
+      <div id="page-quiz" class="page">
+        <div class="quiz-page-wrap">
+          <div class="quiz-page-title">
+            <h1>🎁 Encontrá el regalo perfecto</h1>
+            <p>5 preguntas rápidas. Recomendaciones personalizadas. Gratis.</p>
+          </div>
+          <div id="quiz-container"></div>
+        </div>
+      </div>
+
+      <!-- ══════════ BLOG ══════════ -->
+      <div id="page-blog" class="page">
+        <div class="content-page">
+          <h1>📝 Blog de regalos</h1>
+          <p class="subtitle">Ideas, guías y tendencias para regalar mejor</p>
+          <div class="blog-grid">
+            <div class="blog-card">
+              <div class="blog-card-img">🤔</div>
+              <div class="blog-card-body">
+                <span class="blog-tag">Guía</span>
+                <h3>
+                  Los 5 perfiles de persona más difíciles para regalar (y cómo
+                  resolverlos)
+                </h3>
+                <p>
+                  Desde el que "no necesita nada" hasta el perfeccionista...
+                </p>
+              </div>
+            </div>
+            <div class="blog-card">
+              <div class="blog-card-img">💝</div>
+              <div class="blog-card-body">
+                <span class="blog-tag">San Valentín</span>
+                <h3>
+                  Regalos para San Valentín que no sean ni chocolates ni flores
+                </h3>
+                <p>
+                  Salí de lo obvio con estas ideas originales y
+                  personalizadas...
+                </p>
+              </div>
+            </div>
+            <div class="blog-card">
+              <div class="blog-card-img">👨‍👩‍👧</div>
+              <div class="blog-card-body">
+                <span class="blog-tag">Familia</span>
+                <h3>Qué regalarle a tu mamá cuando "no quiere nada"</h3>
+                <p>
+                  Estrategias probadas para el regalo más difícil del año...
+                </p>
+              </div>
+            </div>
+            <div class="blog-card">
+              <div class="blog-card-img">💼</div>
+              <div class="blog-card-body">
+                <span class="blog-tag">Trabajo</span>
+                <h3>Regalos corporativos que no parecen de corporación</h3>
+                <p>Para cuando querés regalar algo genuino a un colega...</p>
+              </div>
+            </div>
+            <div class="blog-card">
+              <div class="blog-card-img">🎮</div>
+              <div class="blog-card-body">
+                <span class="blog-tag">Tendencias</span>
+                <h3>
+                  Los regalos tech más pedidos de 2025 (para todos los
+                  presupuestos)
+                </h3>
+                <p>Desde USD 15 hasta USD 200: lo que arrasa este año...</p>
+              </div>
+            </div>
+            <div class="blog-card">
+              <div class="blog-card-img">🌱</div>
+              <div class="blog-card-body">
+                <span class="blog-tag">Sostenible</span>
+                <h3>
+                  Regalos sustentables que realmente se usan (y no quedan en el
+                  cajón)
+                </h3>
+                <p>
+                  Comercio local, productos naturales y experiencias
+                  conscientes...
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══════════ COMERCIOS ══════════ -->
+      <div id="page-comercios" class="page">
+        <div class="comercios-hero">
+          <h1>🏪 Sumá tu comercio a GiftGenius</h1>
+          <p>
+            Recibí clientes que ya saben qué comprar. Sin publicidad. Solo
+            comisión por venta concretada.
+          </p>
+          <a
+            onclick="document.getElementById('form-comercio').scrollIntoView({behavior:'smooth'})"
+            class="btn-primary"
+            style="background: #e07a5f"
+            >Quiero unirme →</a
+          >
+        </div>
+        <div class="comercios-benefits">
+          <h2>¿Por qué unirte?</h2>
+          <div class="comercios-grid">
+            <div class="comercio-card">
+              <div class="icon">🎯</div>
+              <h3>Clientes calificados</h3>
+              <p>
+                Llegan sabiendo qué quieren comprar. Mayor tasa de conversión.
+              </p>
+            </div>
+            <div class="comercio-card">
+              <div class="icon">💸</div>
+              <h3>Sin costo fijo</h3>
+              <p>
+                Solo pagás comisión cuando se concreta una venta. Cero riesgo.
+              </p>
+            </div>
+            <div class="comercio-card">
+              <div class="icon">📊</div>
+              <h3>Panel de métricas</h3>
+              <p>
+                Ves cuántos clics y ventas generó GiftGenius para tu negocio.
+              </p>
+            </div>
+            <div class="comercio-card">
+              <div class="icon">🚀</div>
+              <h3>Alta inmediata</h3>
+              <p>
+                Completá el formulario y en 48 hs tu comercio aparece en las
+                recomendaciones.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="form-section" id="form-comercio">
+          <h2>📋 Formulario de adhesión</h2>
+          <div class="form-group">
+            <label>Nombre del comercio *</label
+            ><input type="text" placeholder="Ej: Librería El Ateneo" />
+          </div>
+          <div class="form-group">
+            <label>Categoría principal *</label>
+            <select>
+              <option value="">Seleccioná una categoría</option>
+              <option>Librería / Papelería</option>
+              <option>Tecnología / Electrónica</option>
+              <option>Indumentaria / Moda</option>
+              <option>Gastronomía / Alimentos</option>
+              <option>Bienestar / Spa / Belleza</option>
+              <option>Deporte / Outdoor</option>
+              <option>Arte / Decoración</option>
+              <option>Juguetería</option>
+              <option>Otro</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Ciudad *</label
+            ><input type="text" placeholder="Ej: Buenos Aires" />
+          </div>
+          <div class="form-group">
+            <label>Sitio web o perfil de Instagram</label
+            ><input type="text" placeholder="https://..." />
+          </div>
+          <div class="form-group">
+            <label>Email de contacto *</label
+            ><input type="email" placeholder="hola@micomercio.com" />
+          </div>
+          <div class="form-group">
+            <label>¿Querés contarnos algo más?</label
+            ><textarea
+              rows="3"
+              placeholder="Descripción breve de tu negocio, productos destacados, etc."
+            ></textarea>
+          </div>
+          <button
+            class="form-submit"
+            onclick="alert('¡Gracias por tu interés! Te contactamos en las próximas 48 hs. 🎉')"
+          >
+            Enviar solicitud →
+          </button>
+        </div>
+      </div>
+
+      <!-- ══════════ FAQ ══════════ -->
+      <div id="page-faq" class="page">
+        <div class="faq-wrap">
+          <h1>❓ Preguntas frecuentes</h1>
+          <p class="subtitle">Todo lo que necesitás saber sobre GiftGenius</p>
+          <div id="faq-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER (siempre al final) -->
+    <footer>
+      <p>
+        © 2025 GiftGenius · Encontrá el regalo perfecto, rápido y cerca tuyo ·
+        <a onclick="showPage('faq')">Contacto</a>
+      </p>
+    </footer>
+
+    <script>
+      // ── PAGE ROUTER ─────────────────────────────────────────────────────
+      function showPage(id) {
+        document
+          .querySelectorAll('.page')
+          .forEach((p) => p.classList.remove('active'));
+        document.getElementById('page-' + id).classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (id === 'quiz') initQuiz();
+        if (id === 'faq') initFaq();
+      }
+
+      // ── FAQ ─────────────────────────────────────────────────────────────
+      const faqs = [
+        [
+          '¿GiftGenius es gratis para el usuario?',
+          'Sí, completamente. No cobramos nada por usar el quiz ni por recibir recomendaciones. GiftGenius genera ingresos a través de una comisión que paga el comercio cuando se concreta una venta.',
+        ],
+        [
+          '¿Tengo que registrarme para usarlo?',
+          'No. Podés completar el quiz y recibir recomendaciones sin crear ninguna cuenta. Si querés guardar fechas importantes o tu historial, podés crear una cuenta opcional.',
+        ],
+        [
+          '¿Cómo saben que los productos están disponibles cerca de mí?',
+          'GiftGenius trabaja con una red de comercios locales adheridos que mantienen actualizado su catálogo. También integramos opciones de entrega rápida (menos de 24 hs) para zonas donde no hay comercio físico adherido.',
+        ],
+        [
+          '¿Puedo confiar en las recomendaciones?',
+          "Nuestro algoritmo no acepta pagos de marcas para aparecer primero. Las recomendaciones se basan exclusivamente en tus respuestas. Los comercios pueden pagar para tener más visibilidad, pero esto se indica claramente con una etiqueta 'Destacado'.",
+        ],
+        [
+          '¿Qué pasa si el producto no está disponible cuando voy a comprarlo?',
+          "En ese caso, GiftGenius activa la opción 'Tarjeta Sorpresa': recibís una tarjeta digital personalizada con el concepto del regalo, y el producto se entrega en cuanto vuelve a estar disponible.",
+        ],
+        [
+          '¿Cómo hago para sumar mi comercio?',
+          "Completá el formulario en la sección 'Para Comercios'. En menos de 48 horas te contactamos para revisar tu catálogo e integrar tu tienda. El proceso es simple y sin costo de alta.",
+        ],
+        [
+          '¿GiftGenius funciona en todo Latinoamérica?',
+          'El lanzamiento inicial es en Argentina (Buenos Aires) y México (CDMX). Durante 2025 expandimos a Colombia y Chile, y a lo largo de 2026 al resto de la región.',
+        ],
+        [
+          '¿Tienen app móvil?',
+          'Actualmente el servicio funciona como web app optimizada para móvil. Estamos desarrollando una app nativa para iOS y Android que estará disponible en el segundo semestre de 2025.',
+        ],
+      ];
+
+      function initFaq() {
+        const list = document.getElementById('faq-list');
+        if (list.innerHTML) return;
+        faqs.forEach(([q, a], i) => {
+          list.innerHTML += `
+          <div class="faq-item">
+            <div class="faq-q" onclick="toggleFaq(${i})">
+              <span>${q}</span>
+              <span class="faq-arrow" id="arr-${i}">▾</span>
+            </div>
+            <div class="faq-a" id="faq-a-${i}">${a}</div>
+          </div>`;
+        });
+      }
+      function toggleFaq(i) {
+        const a = document.getElementById('faq-a-' + i);
+        const arr = document.getElementById('arr-' + i);
+        a.classList.toggle('open');
+        arr.classList.toggle('open');
+      }
+
+      // ── QUIZ DATA ────────────────────────────────────────────────────────
+
+      // Pregunta 1: siempre fija
+      const Q_RELACION = {
+        id: 'relacion',
+        text: '¿Para quién es el regalo?',
+        opts: [
+          { icon: '💑', label: 'Pareja', v: 'pareja' },
+          { icon: '🤝', label: 'Amigo/a', v: 'amigo' },
+          { icon: '🏠', label: 'Familiar', v: 'familiar' },
+          { icon: '💼', label: 'Colega', v: 'colega' },
+        ],
+      };
+
+      // Pregunta 2: ocasión, varía según relación
+      const OCASION_OPTS = {
+        pareja: [
+          { icon: '🎂', label: 'Cumpleaños', v: 'cumpleaños' },
+          { icon: '❤️', label: 'San Valentín', v: 'san valentin' },
+          { icon: '💍', label: 'Aniversario', v: 'aniversario' },
+          { icon: '🎉', label: 'Sin ocasión especial', v: 'sorpresa' },
+        ],
+        amigo: [
+          { icon: '🎂', label: 'Cumpleaños', v: 'cumpleaños' },
+          { icon: '🎓', label: 'Graduación', v: 'graduacion' },
+          { icon: '🏠', label: 'Mudanza / Hogar nuevo', v: 'mudanza' },
+          { icon: '🎉', label: 'Sin ocasión especial', v: 'sorpresa' },
+        ],
+        familiar: [
+          { icon: '🎂', label: 'Cumpleaños', v: 'cumpleaños' },
+          { icon: '🎄', label: 'Navidad / Fin de año', v: 'navidad' },
+          { icon: '👶', label: 'Nacimiento / Bautismo', v: 'nacimiento' },
+          { icon: '🎉', label: 'Sin ocasión especial', v: 'sorpresa' },
+        ],
+        colega: [
+          { icon: '🎂', label: 'Cumpleaños', v: 'cumpleaños' },
+          { icon: '🎄', label: 'Navidad / Fin de año', v: 'navidad' },
+          { icon: '👋', label: 'Despedida / Jubilación', v: 'despedida' },
+          { icon: '🏆', label: 'Logro / Ascenso', v: 'logro' },
+        ],
+      };
+
+      // Pregunta 3: personalidad, varía según relación
+      const PERSONALIDAD_OPTS = {
+        pareja: [
+          { icon: '🎨', label: 'Creativa y artística', v: 'creativa' },
+          { icon: '🏃', label: 'Activa y deportiva', v: 'activa' },
+          { icon: '📚', label: 'Tranquila y romántica', v: 'tranquila' },
+          { icon: '🎮', label: 'Tecnológica y gamer', v: 'tecnologica' },
+        ],
+        amigo: [
+          { icon: '🎨', label: 'Creativa y artística', v: 'creativa' },
+          { icon: '🏃', label: 'Activa y aventurera', v: 'activa' },
+          { icon: '📚', label: 'Tranquila y lectora', v: 'tranquila' },
+          { icon: '🎮', label: 'Tecnológica y gamer', v: 'tecnologica' },
+        ],
+        familiar: [
+          { icon: '🎨', label: 'Creativa y artesanal', v: 'creativa' },
+          { icon: '🏃', label: 'Activa y deportiva', v: 'activa' },
+          { icon: '📚', label: 'Tranquila y hogareña', v: 'tranquila' },
+          { icon: '🎮', label: 'Tecnológica y moderna', v: 'tecnologica' },
+        ],
+        colega: [
+          { icon: '🎨', label: 'Perfil creativo / diseño', v: 'creativa' },
+          { icon: '🏃', label: 'Activa / wellness', v: 'activa' },
+          { icon: '📚', label: 'Tranquila / minimalista', v: 'tranquila' },
+          { icon: '🎮', label: 'Tech / productividad', v: 'tecnologica' },
+        ],
+      };
+
+      // Pregunta 4: edad, varía según relación
+      const EDAD_OPTS = {
+        pareja: [
+          { icon: '🧑', label: '18–25 años', v: 'joven' },
+          { icon: '👤', label: '26–35 años', v: 'adulto' },
+          { icon: '👤', label: '36–50 años', v: 'maduro' },
+          { icon: '👴', label: 'Más de 50', v: 'mayor' },
+        ],
+        amigo: [
+          { icon: '🧑', label: 'Menos de 20', v: 'teen' },
+          { icon: '👤', label: '20–35 años', v: 'joven' },
+          { icon: '👤', label: '36–55 años', v: 'adulto' },
+          { icon: '👴', label: 'Más de 55', v: 'mayor' },
+        ],
+        familiar: [
+          { icon: '🧒', label: 'Niño/a (hasta 12)', v: 'nino' },
+          { icon: '🧑', label: 'Adolescente 13–20', v: 'teen' },
+          { icon: '👤', label: 'Adulto 21–55', v: 'adulto' },
+          { icon: '👴', label: 'Mayor de 55', v: 'mayor' },
+        ],
+        colega: [
+          { icon: '🧑', label: '20–30 años', v: 'joven' },
+          { icon: '👤', label: '31–45 años', v: 'adulto' },
+          { icon: '👤', label: '46–60 años', v: 'maduro' },
+          { icon: '👴', label: 'Más de 60', v: 'mayor' },
+        ],
+      };
+
+      // Pregunta 5: presupuesto, varía según relación
+      const PRESUPUESTO_OPTS = {
+        pareja: [
+          { icon: '💵', label: 'Hasta USD 30', v: 'bajo' },
+          { icon: '💵', label: 'USD 30–70', v: 'medio' },
+          { icon: '💵', label: 'USD 70–150', v: 'alto' },
+          { icon: '💎', label: 'Más de USD 150', v: 'premium' },
+        ],
+        amigo: [
+          { icon: '💵', label: 'Hasta USD 20', v: 'bajo' },
+          { icon: '💵', label: 'USD 20–50', v: 'medio' },
+          { icon: '💵', label: 'USD 50–100', v: 'alto' },
+          { icon: '💎', label: 'Más de USD 100', v: 'premium' },
+        ],
+        familiar: [
+          { icon: '💵', label: 'Hasta USD 20', v: 'bajo' },
+          { icon: '💵', label: 'USD 20–50', v: 'medio' },
+          { icon: '💵', label: 'USD 50–100', v: 'alto' },
+          { icon: '💎', label: 'Más de USD 100', v: 'premium' },
+        ],
+        colega: [
+          { icon: '💵', label: 'Hasta USD 15', v: 'bajo' },
+          { icon: '💵', label: 'USD 15–40', v: 'medio' },
+          { icon: '💵', label: 'USD 40–80', v: 'alto' },
+          { icon: '💎', label: 'Más de USD 80', v: 'premium' },
+        ],
+      };
+
+      // Devuelve el array de preguntas para el step actual, usando las respuestas previas
+      function getQuestion(step, answers) {
+        const rel = answers.relacion || 'amigo';
+        switch (step) {
+          case 0:
+            return Q_RELACION;
+          case 1:
+            return {
+              id: 'ocasion',
+              text: '¿Cuál es la ocasión?',
+              opts: OCASION_OPTS[rel],
+            };
+          case 2:
+            return {
+              id: 'personalidad',
+              text: '¿Cómo describirías a esa persona?',
+              opts: PERSONALIDAD_OPTS[rel],
+            };
+          case 3:
+            return {
+              id: 'edad',
+              text: '¿En qué rango de edad está?',
+              opts: EDAD_OPTS[rel],
+            };
+          case 4:
+            return {
+              id: 'presupuesto',
+              text: '¿Cuánto querés gastar?',
+              opts: PRESUPUESTO_OPTS[rel],
+            };
+        }
+      }
+
+      const TOTAL_STEPS = 5;
+
+      const suggestions = {
+        pareja: {
+          creativa: {
+            bajo: [
+              {
+                n: 'Kit de pintura creativa',
+                d: 'Set de acuarelas + lienzo. Para crear juntos en casa.',
+                p: '~USD 18',
+              },
+              {
+                n: 'Libro de arte y mandalas',
+                d: 'Edición premium para momentos de relax creativo.',
+                p: '~USD 14',
+              },
+            ],
+            medio: [
+              {
+                n: 'Taller de cerámica para dos',
+                d: 'Experiencia de 2 horas en estudio local. Romántico y diferente.',
+                p: '~USD 35',
+              },
+              {
+                n: 'Cámara instantánea Instax',
+                d: 'Para capturar momentos con fotos físicas al instante.',
+                p: '~USD 45',
+              },
+            ],
+            alto: [
+              {
+                n: 'Curso de fotografía online',
+                d: 'Acceso anual a plataforma creativa.',
+                p: '~USD 80',
+              },
+              {
+                n: 'Tablet gráfica Wacom',
+                d: 'Para dibujar digitalmente. Regalo de alto valor para artistas.',
+                p: '~USD 90',
+              },
+            ],
+            premium: [
+              {
+                n: 'Fin de semana + clase de arte',
+                d: 'Boutique hotel y taller de pintura incluidos.',
+                p: '~USD 150+',
+              },
+              {
+                n: 'Kit de fotografía analógica',
+                d: 'Cámara + rollos + revelado. Vintage y auténtico.',
+                p: '~USD 120',
+              },
+            ],
+          },
+          activa: {
+            bajo: [
+              {
+                n: 'Banda de resistencia set x5',
+                d: 'Para entrenamiento en casa. Regalo útil y saludable.',
+                p: '~USD 15',
+              },
+              {
+                n: 'Mochila de hidratación',
+                d: 'Para salidas al aire libre. Liviana y funcional.',
+                p: '~USD 18',
+              },
+            ],
+            medio: [
+              {
+                n: 'Auriculares deportivos inalámbricos',
+                d: 'Resistentes al agua, perfectos para correr o ir al gym.',
+                p: '~USD 40',
+              },
+              {
+                n: 'Smartwatch de fitness',
+                d: 'Seguimiento de pasos, sueño y frecuencia cardíaca.',
+                p: '~USD 50',
+              },
+            ],
+            alto: [
+              {
+                n: 'Sesiones de masajes deportivos (x3)',
+                d: 'Pack de recuperación muscular en centro de bienestar local.',
+                p: '~USD 75',
+              },
+              {
+                n: 'Zapatillas de running premium',
+                d: 'El regalo que cambia hábitos.',
+                p: '~USD 90',
+              },
+            ],
+            premium: [
+              {
+                n: 'Suscripción anual a CrossFit / pilates',
+                d: 'Para quien quiere comprometerse con su entrenamiento.',
+                p: '~USD 150+',
+              },
+              {
+                n: 'Bicicleta eléctrica urbana',
+                d: 'Movilidad sostenible y deportiva.',
+                p: '~USD 500+',
+              },
+            ],
+          },
+          tranquila: {
+            bajo: [
+              {
+                n: 'Vela aromática artesanal',
+                d: 'Aromas naturales de lavanda o vainilla. Hecha a mano.',
+                p: '~USD 12',
+              },
+              {
+                n: 'Set de infusiones premium',
+                d: 'Caja curada con tés del mundo.',
+                p: '~USD 16',
+              },
+            ],
+            medio: [
+              {
+                n: 'Libro + marcapáginas personalizado',
+                d: 'Edición especial de su autor favorito con detalle único.',
+                p: '~USD 30',
+              },
+              {
+                n: 'Aromatizador ultrasónico + aceites esenciales',
+                d: 'Para crear ambiente de spa en casa.',
+                p: '~USD 45',
+              },
+            ],
+            alto: [
+              {
+                n: 'Sesión de spa completa',
+                d: 'Masaje + tratamiento facial para dos.',
+                p: '~USD 80',
+              },
+              {
+                n: 'Kindle Paperwhite',
+                d: 'La experiencia definitiva para lectores.',
+                p: '~USD 90',
+              },
+            ],
+            premium: [
+              {
+                n: 'Retiro de mindfulness de fin de semana',
+                d: 'Meditación guiada y yoga en entorno natural.',
+                p: '~USD 200+',
+              },
+              {
+                n: 'Set de yoga premium + esterilla',
+                d: 'Todo para comenzar o mejorar la práctica.',
+                p: '~USD 120',
+              },
+            ],
+          },
+          tecnologica: {
+            bajo: [
+              {
+                n: 'Mini altavoz portátil Bluetooth',
+                d: 'Sonido potente en tamaño mini.',
+                p: '~USD 18',
+              },
+              {
+                n: 'Cable cargador multi-punta',
+                d: 'Práctico, siempre necesario.',
+                p: '~USD 15',
+              },
+            ],
+            medio: [
+              {
+                n: 'Auriculares con cancelación de ruido',
+                d: 'Para concentrarse o disfrutar música sin interrupciones.',
+                p: '~USD 45',
+              },
+              {
+                n: 'Smart plug Wi-Fi (pack x2)',
+                d: 'Automatiza la casa. Regalo geek con uso real.',
+                p: '~USD 30',
+              },
+            ],
+            alto: [
+              {
+                n: 'Teclado mecánico gamer',
+                d: 'Para quienes pasan horas frente a la pantalla.',
+                p: '~USD 80',
+              },
+              {
+                n: 'Suscripción anual premium (Netflix, Spotify)',
+                d: 'El regalo que usa todos los días.',
+                p: '~USD 70',
+              },
+            ],
+            premium: [
+              {
+                n: 'Tablet gráfica interactiva',
+                d: 'Para diseño, productividad o entretenimiento de alta gama.',
+                p: '~USD 200+',
+              },
+              {
+                n: 'Monitor curvo gaming 27"',
+                d: 'Para llevar la experiencia visual al siguiente nivel.',
+                p: '~USD 250+',
+              },
+            ],
+          },
+        },
+        amigo: {
+          creativa: {
+            bajo: [
+              {
+                n: 'Kit de lettering y caligrafía',
+                d: 'Con guía práctica y plumines de distintos grosores.',
+                p: '~USD 16',
+              },
+              {
+                n: 'Bloc de bocetos + lápices de colores',
+                d: 'Para quien siempre está dibujando algo.',
+                p: '~USD 14',
+              },
+            ],
+            medio: [
+              {
+                n: 'Clase de fotografía móvil',
+                d: 'Workshop de 2 horas para sacar mejores fotos con el teléfono.',
+                p: '~USD 35',
+              },
+              {
+                n: 'Set de pósters de diseño',
+                d: 'Impresiones artísticas para decorar su espacio.',
+                p: '~USD 30',
+              },
+            ],
+            alto: [
+              {
+                n: 'Membresía anual Skillshare / Domestika',
+                d: 'Acceso ilimitado a clases de diseño e ilustración.',
+                p: '~USD 70',
+              },
+              {
+                n: 'Impresora fotográfica de bolsillo',
+                d: 'Para imprimir recuerdos desde el celular al instante.',
+                p: '~USD 85',
+              },
+            ],
+            premium: [
+              {
+                n: 'Cámara sin espejo entry-level',
+                d: 'Para quien quiere dar el salto a la fotografía seria.',
+                p: '~USD 400+',
+              },
+              {
+                n: 'Set completo de acuarelas profesionales',
+                d: 'Paleta de 36 colores con papel de algodón.',
+                p: '~USD 120',
+              },
+            ],
+          },
+          activa: {
+            bajo: [
+              {
+                n: 'Botella deportiva con filtro',
+                d: 'Práctica para gym, outdoor o trabajo.',
+                p: '~USD 18',
+              },
+              {
+                n: 'Toalla de microfibra deportiva',
+                d: 'Se seca rápido y ocupa poco espacio.',
+                p: '~USD 12',
+              },
+            ],
+            medio: [
+              {
+                n: 'Riñonera deportiva + kit para correr',
+                d: 'Con soporte para teléfono y luz LED.',
+                p: '~USD 40',
+              },
+              {
+                n: 'Sesión de escalada indoor con equipo',
+                d: 'Experiencia nueva para quien ama la aventura.',
+                p: '~USD 45',
+              },
+            ],
+            alto: [
+              {
+                n: 'GPS deportivo Garmin entry-level',
+                d: 'Para seguimiento de rutas en running o ciclismo.',
+                p: '~USD 90',
+              },
+              {
+                n: 'Kit de camping premium (2 personas)',
+                d: 'Saco de dormir + esterilla + linterna frontal.',
+                p: '~USD 85',
+              },
+            ],
+            premium: [
+              {
+                n: 'Kayak inflable de turismo',
+                d: 'Para explorar ríos y lagos. Portable y de gran calidad.',
+                p: '~USD 300+',
+              },
+              {
+                n: 'Inscripción a media maratón + entrenamiento',
+                d: 'El regalo que motiva y desafía.',
+                p: '~USD 150+',
+              },
+            ],
+          },
+          tranquila: {
+            bajo: [
+              {
+                n: 'Marcadores de libros magnéticos',
+                d: 'Pequeño, original y muy útil para lectores.',
+                p: '~USD 10',
+              },
+              {
+                n: 'Set de té + taza artesanal',
+                d: 'Para momentos de pausa y relax.',
+                p: '~USD 16',
+              },
+            ],
+            medio: [
+              {
+                n: 'Suscripción a Audible (3 meses)',
+                d: 'Para escuchar audiolibros en commute o antes de dormir.',
+                p: '~USD 30',
+              },
+              {
+                n: 'Puzzle de 1000 piezas',
+                d: 'Para tardes largas con un buen café.',
+                p: '~USD 35',
+              },
+            ],
+            alto: [
+              {
+                n: 'Hamaca de exterior + bolsa de transporte',
+                d: 'Para leer al aire libre con comodidad.',
+                p: '~USD 65',
+              },
+              {
+                n: 'Set de fondue gourmet',
+                d: 'Para tardes largas con amigos y buena comida.',
+                p: '~USD 75',
+              },
+            ],
+            premium: [
+              {
+                n: 'Sillón de lectura ergonómico',
+                d: 'El regalo definitivo para quien pasa horas con libros.',
+                p: '~USD 180+',
+              },
+              {
+                n: 'Viaje sorpresa de fin de semana',
+                d: 'Para dos. Destino a elección del destinatario.',
+                p: '~USD 200+',
+              },
+            ],
+          },
+          tecnologica: {
+            bajo: [
+              {
+                n: 'Hub USB-C multipuerto',
+                d: 'Para conectar todo al portátil. Siempre útil.',
+                p: '~USD 18',
+              },
+              {
+                n: 'Cable retráctil trenzado 3 en 1',
+                d: 'Compatible con todos los dispositivos.',
+                p: '~USD 12',
+              },
+            ],
+            medio: [
+              {
+                n: 'Mouse inalámbrico ergonómico',
+                d: 'Para quienes trabajan muchas horas frente a la pantalla.',
+                p: '~USD 35',
+              },
+              {
+                n: 'Tarjeta de regalo Steam / PlayStation Store',
+                d: 'Para que elija su propio juego favorito.',
+                p: '~USD 40',
+              },
+            ],
+            alto: [
+              {
+                n: 'Disco SSD externo 1TB',
+                d: 'Rápido, compacto y muy útil para cualquier tech lover.',
+                p: '~USD 75',
+              },
+              {
+                n: 'Silla gamer ergonómica',
+                d: 'Para largas sesiones de juego o trabajo remoto.',
+                p: '~USD 90',
+              },
+            ],
+            premium: [
+              {
+                n: 'Consola de videojuegos (PS5 / Xbox)',
+                d: 'El regalo gamer definitivo.',
+                p: '~USD 500+',
+              },
+              {
+                n: 'Monitor 4K 32" con HDR',
+                d: 'Para elevar cualquier setup al nivel profesional.',
+                p: '~USD 350+',
+              },
+            ],
+          },
+        },
+        familiar: {
+          creativa: {
+            bajo: [
+              {
+                n: 'Kit de origami + papel especial',
+                d: 'Para crear figuras únicas. Entretenido y zen.',
+                p: '~USD 12',
+              },
+              {
+                n: 'Pintura por números',
+                d: 'Fácil, relajante y con resultado bonito para colgar.',
+                p: '~USD 16',
+              },
+            ],
+            medio: [
+              {
+                n: 'Álbum de fotos artesanal + kit de decoración',
+                d: 'Para registrar momentos familiares con estilo.',
+                p: '~USD 35',
+              },
+              {
+                n: 'Taller de manualidades familiar',
+                d: 'Una tarde juntos aprendiendo algo nuevo.',
+                p: '~USD 40',
+              },
+            ],
+            alto: [
+              {
+                n: 'Cuadro personalizado a partir de una foto',
+                d: 'Encargado a artista local. Único e irrepetible.',
+                p: '~USD 80',
+              },
+              {
+                n: 'Set de scrapbooking premium',
+                d: 'Para conservar recuerdos con estilo.',
+                p: '~USD 70',
+              },
+            ],
+            premium: [
+              {
+                n: 'Retrato familiar pintado al óleo',
+                d: 'Comisionado a artista. Heirloom que durará generaciones.',
+                p: '~USD 200+',
+              },
+              {
+                n: 'Kit completo de bordado en bastidor',
+                d: 'Con diseños exclusivos y materiales de alta calidad.',
+                p: '~USD 120',
+              },
+            ],
+          },
+          activa: {
+            bajo: [
+              {
+                n: 'Set de juegos de patio',
+                d: 'Para tardes al aire libre en familia.',
+                p: '~USD 18',
+              },
+              {
+                n: 'Guía de senderos locales',
+                d: 'Con sugerencias de rutas y lugares para descubrir.',
+                p: '~USD 14',
+              },
+            ],
+            medio: [
+              {
+                n: 'Entrada para evento deportivo en vivo',
+                d: 'Un partido, una carrera, un show. Experiencia compartida.',
+                p: '~USD 45',
+              },
+              {
+                n: 'Bicicleta plegable para ciudad',
+                d: 'Práctica, sustentable y cómoda.',
+                p: '~USD 50',
+              },
+            ],
+            alto: [
+              {
+                n: 'Tabla de paddle surf inflable',
+                d: 'Para vacaciones o fines de semana en el lago o costa.',
+                p: '~USD 85',
+              },
+              {
+                n: 'Clases de tenis o pádel (pack x6)',
+                d: 'Para iniciarse o mejorar en el deporte favorito.',
+                p: '~USD 80',
+              },
+            ],
+            premium: [
+              {
+                n: 'Viaje familiar a destino natural',
+                d: 'Para crear memorias únicas en contacto con la naturaleza.',
+                p: '~USD 400+',
+              },
+              {
+                n: 'E-bike plegable urbana',
+                d: 'Movilidad sostenible y deportiva de alta gama.',
+                p: '~USD 600+',
+              },
+            ],
+          },
+          tranquila: {
+            bajo: [
+              {
+                n: 'Libro de memorias en blanco',
+                d: 'Para que anote historias, recuerdos y reflexiones.',
+                p: '~USD 14',
+              },
+              {
+                n: 'Caja de chocolates artesanales',
+                d: 'Selección de chocolatería local. Siempre bien recibido.',
+                p: '~USD 16',
+              },
+            ],
+            medio: [
+              {
+                n: 'Suscripción a revista favorita (1 año)',
+                d: 'Para disfrutar cada mes de contenido que le guste.',
+                p: '~USD 40',
+              },
+              {
+                n: 'Puzle de 1000 piezas personalizado',
+                d: 'Con foto familiar o paisaje preferido.',
+                p: '~USD 35',
+              },
+            ],
+            alto: [
+              {
+                n: 'Máquina de café espresso semi-automática',
+                d: 'Para rituales matutinos de calidad.',
+                p: '~USD 90',
+              },
+              {
+                n: 'Set de vinos premium con cata guiada',
+                d: 'Experiencia de degustación en bodega local.',
+                p: '~USD 80',
+              },
+            ],
+            premium: [
+              {
+                n: 'Masaje o spa de día exclusivo',
+                d: 'Jornada completa de bienestar para quien siempre cuida a los demás.',
+                p: '~USD 180+',
+              },
+              {
+                n: 'Sillón reclinable con luz LED integrada',
+                d: 'Comodidad y funcionalidad para los momentos de relax.',
+                p: '~USD 220+',
+              },
+            ],
+          },
+          tecnologica: {
+            bajo: [
+              {
+                n: 'Parlante portátil Bluetooth resistente',
+                d: 'Compacto, con batería duradera.',
+                p: '~USD 18',
+              },
+              {
+                n: 'Cargador inalámbrico + soporte de escritorio',
+                d: 'Sin cables para el día a día.',
+                p: '~USD 16',
+              },
+            ],
+            medio: [
+              {
+                n: 'Smart speaker (Alexa / Google Home mini)',
+                d: 'Primer paso al hogar inteligente.',
+                p: '~USD 45',
+              },
+              {
+                n: 'Tableta gráfica para aprender a dibujar',
+                d: 'Entrada al diseño digital. Con app gratuita incluida.',
+                p: '~USD 50',
+              },
+            ],
+            alto: [
+              {
+                n: 'Robot aspirador básico',
+                d: 'Para ahorrar tiempo en la limpieza del hogar.',
+                p: '~USD 90',
+              },
+              {
+                n: 'Ring Video Doorbell',
+                d: 'Para mayor seguridad y comodidad en el hogar.',
+                p: '~USD 80',
+              },
+            ],
+            premium: [
+              {
+                n: 'iPad entry-level + Apple Pencil',
+                d: 'Versatilidad total: trabajo, entretenimiento y creatividad.',
+                p: '~USD 400+',
+              },
+              {
+                n: 'Smart TV 55" 4K con streaming integrado',
+                d: 'El upgrade definitivo para el hogar.',
+                p: '~USD 500+',
+              },
+            ],
+          },
+        },
+        colega: {
+          creativa: {
+            bajo: [
+              {
+                n: 'Bloc de notas con diseño artístico',
+                d: 'Para anotar ideas con estilo.',
+                p: '~USD 12',
+              },
+              {
+                n: 'Set de plumas + tinta de colores',
+                d: 'Para agregar carácter a la escritura a mano.',
+                p: '~USD 15',
+              },
+            ],
+            medio: [
+              {
+                n: 'Suscripción a Canva Pro (1 mes)',
+                d: 'Para un boost en diseños y presentaciones.',
+                p: '~USD 15',
+              },
+              {
+                n: 'Libro de diseño + tipografía',
+                d: 'Referencia visual para escritorios creativos.',
+                p: '~USD 35',
+              },
+            ],
+            alto: [
+              {
+                n: 'Curso online de diseño UX/UI',
+                d: 'Inversión en habilidades con certificado al finalizar.',
+                p: '~USD 70',
+              },
+              {
+                n: 'Set de pósters motivacionales de diseño',
+                d: 'Para decorar el home office con inspiración.',
+                p: '~USD 60',
+              },
+            ],
+            premium: [
+              {
+                n: 'Membresía anual a Adobe Creative Cloud',
+                d: 'Todas las herramientas de Adobe por un año.',
+                p: '~USD 600+',
+              },
+              {
+                n: 'Monitor de color calibrado para diseño',
+                d: 'Precisión de color para trabajos creativos profesionales.',
+                p: '~USD 300+',
+              },
+            ],
+          },
+          activa: {
+            bajo: [
+              {
+                n: 'Termo de acero inoxidable deportivo',
+                d: 'Para mantenerse hidratado en el trabajo y el deporte.',
+                p: '~USD 16',
+              },
+              {
+                n: 'Stepper portátil de escritorio',
+                d: 'Para moverse entre reuniones virtuales.',
+                p: '~USD 18',
+              },
+            ],
+            medio: [
+              {
+                n: 'Tarjeta regalo para clases deportivas',
+                d: 'Para elegir entre yoga, spinning o funcional.',
+                p: '~USD 40',
+              },
+              {
+                n: 'Backpack ergonómica antirrobo',
+                d: 'Del home al gym con todo lo necesario.',
+                p: '~USD 45',
+              },
+            ],
+            alto: [
+              {
+                n: 'Silla ergonómica para home office',
+                d: 'La inversión más importante para quien trabaja desde casa.',
+                p: '~USD 90',
+              },
+              {
+                n: 'Treadmill desk compacto',
+                d: 'Productividad y actividad física simultáneas.',
+                p: '~USD 200+',
+              },
+            ],
+            premium: [
+              {
+                n: 'Bicicleta de spinning inteligente',
+                d: 'Para rutinas de cardio intensas desde casa.',
+                p: '~USD 400+',
+              },
+              {
+                n: 'Suscripción anual a Peloton o similar',
+                d: 'Clases guiadas de alta calidad cada día.',
+                p: '~USD 180+',
+              },
+            ],
+          },
+          tranquila: {
+            bajo: [
+              {
+                n: 'Caja de té premium seleccionado',
+                d: 'Para los momentos de pausa entre reuniones.',
+                p: '~USD 14',
+              },
+              {
+                n: 'Diario de productividad estructurado',
+                d: 'Con secciones para planificación semanal y reflexión.',
+                p: '~USD 18',
+              },
+            ],
+            medio: [
+              {
+                n: 'Auriculares lofi con aislamiento de ruido',
+                d: 'Para concentrarse sin interrupciones en el trabajo.',
+                p: '~USD 35',
+              },
+              {
+                n: 'Difusor de aromas + aceites para oficina',
+                d: 'Para crear ambiente de calma en el espacio de trabajo.',
+                p: '~USD 40',
+              },
+            ],
+            alto: [
+              {
+                n: 'Curso online de mindfulness laboral',
+                d: 'Para mejorar el bienestar y la productividad.',
+                p: '~USD 65',
+              },
+              {
+                n: 'Set gourmet para pausa café',
+                d: 'Granos de especialidad + prensa francesa + taza premium.',
+                p: '~USD 75',
+              },
+            ],
+            premium: [
+              {
+                n: 'Masaje shiatsu de silla de oficina',
+                d: 'Para aliviar el estrés de jornadas largas.',
+                p: '~USD 120+',
+              },
+              {
+                n: 'Retiro de productividad y bienestar (1 día)',
+                d: 'Talleres de foco, organización y descanso.',
+                p: '~USD 200+',
+              },
+            ],
+          },
+          tecnologica: {
+            bajo: [
+              {
+                n: 'Hub USB portátil para portátil',
+                d: 'Para conectar más periféricos sin perder puertos.',
+                p: '~USD 16',
+              },
+              {
+                n: 'Soporte plegable para portátil + alfombrilla',
+                d: 'Ergonomía básica para el home office.',
+                p: '~USD 18',
+              },
+            ],
+            medio: [
+              {
+                n: 'Webcam HD con micrófono integrado',
+                d: 'Para videollamadas profesionales de mejor calidad.',
+                p: '~USD 45',
+              },
+              {
+                n: 'Luz de escritorio LED regulable con carga Qi',
+                d: 'Productividad + carga inalámbrica en un solo objeto.',
+                p: '~USD 40',
+              },
+            ],
+            alto: [
+              {
+                n: 'Monitor portátil 15" para segunda pantalla',
+                d: 'Para quienes trabajan en distintos lugares.',
+                p: '~USD 90',
+              },
+              {
+                n: 'Teclado y mouse inalámbrico premium',
+                d: 'Setup minimalista y silencioso para máxima concentración.',
+                p: '~USD 80',
+              },
+            ],
+            premium: [
+              {
+                n: 'Standing desk eléctrico regulable en altura',
+                d: 'La inversión ergonómica definitiva.',
+                p: '~USD 500+',
+              },
+              {
+                n: 'Laptop ultraligera de última generación',
+                d: 'Máxima movilidad con gran rendimiento.',
+                p: '~USD 900+',
+              },
+            ],
+          },
+        },
+      };
+
+      function getRecs(ans) {
+        const r = ans.relacion || 'amigo';
+        const p = ans.personalidad || 'creativa';
+        const b = ans.presupuesto || 'medio';
+        const s = suggestions[r] || suggestions.amigo;
+        const sp = s[p] || s.creativa;
+        return sp[b] || sp.medio;
+      }
+
+      // ── QUIZ STATE ───────────────────────────────────────────────────────
+      let qStep = 0;
+      const qAnswers = {};
+
+      function initQuiz() {
+        qStep = 0;
+        Object.keys(qAnswers).forEach((k) => delete qAnswers[k]);
+        renderQuiz();
+      }
+
+      function renderQuiz() {
+        const c = document.getElementById('quiz-container');
+        if (qStep < TOTAL_STEPS) renderQStep(c);
+        else {
+          renderLoading(c);
+          setTimeout(() => renderResults(c), 1800);
+        }
+      }
+
+      function renderQStep(c) {
+        const q = getQuestion(qStep, qAnswers);
+        const pct = Math.round((qStep / TOTAL_STEPS) * 100);
+        c.innerHTML = `
+        <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:${pct}%"></div></div>
+        <p class="step-label">Pregunta ${qStep + 1} de ${TOTAL_STEPS}</p>
+        <p class="quiz-question">${q.text}</p>
+        <div class="options-grid" id="q-opts"></div>
+        <div class="quiz-nav">
+            <button class="quiz-btn-back" onclick="qBack()" ${
+              qStep === 0 ? 'disabled' : ''
+            }>← Atrás</button>
+            <button class="quiz-btn-next" id="q-next" onclick="qNext()" ${
+              qAnswers[q.id] ? '' : 'disabled'
+            }>
+                ${qStep < TOTAL_STEPS - 1 ? 'Siguiente →' : 'Ver regalos 🎁'}
+            </button>
+        </div>`;
+        const grid = document.getElementById('q-opts');
+        q.opts.forEach((opt) => {
+          const btn = document.createElement('button');
+          btn.className =
+            'quiz-opt' + (qAnswers[q.id] === opt.v ? ' selected' : '');
+          btn.innerHTML = `<span class="opt-icon">${opt.icon}</span><span>${opt.label}</span>`;
+          btn.onclick = () => {
+            qAnswers[q.id] = opt.v;
+            // Si cambian la relación (paso 0), borrar respuestas siguientes
+            // porque las opciones de ocasión/edad/presupuesto cambian
+            if (q.id === 'relacion') {
+              ['ocasion', 'personalidad', 'edad', 'presupuesto'].forEach(
+                (k) => delete qAnswers[k]
+              );
+            }
+            document
+              .querySelectorAll('.quiz-opt')
+              .forEach((b) => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            const nb = document.getElementById('q-next');
+            if (nb) nb.removeAttribute('disabled');
+          };
+          grid.appendChild(btn);
+        });
+      }
+
+      function renderLoading(c) {
+        c.innerHTML = `
+        <div class="loading-wrap">
+            <h3>Analizando tus respuestas...</h3>
+            <p>GiftGenius está buscando el regalo perfecto 🎁</p>
+            <div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+        </div>`;
+      }
+
+      function renderResults(c) {
+        const recs = getRecs(qAnswers);
+        const relLabel = {
+          pareja: 'tu pareja',
+          amigo: 'tu amigo/a',
+          familiar: 'tu familiar',
+          colega: 'tu colega',
+        };
+        const rel = relLabel[qAnswers.relacion] || 'esa persona';
+        const ocasion = qAnswers.ocasion ? ` · ${qAnswers.ocasion}` : '';
+        c.innerHTML = `
+        <div class="result-header">
+            <h2>🎉 ¡Encontramos el regalo ideal!</h2>
+            <p>Recomendaciones personalizadas para ${rel}${ocasion}</p>
+        </div>
+        ${recs
+          .map(
+            (r) => `
+            <div class="result-card">
+                <span class="tag">🎁 Recomendado por GiftGenius</span>
+                <h3>${r.n}</h3>
+                <p>${r.d}</p>
+                <div class="result-card-footer">
+                    <span class="result-price">${r.p}</span>
+                    <button class="btn-buy" onclick="alert('Te redirigimos al comercio local más cercano. ¡Buena elección! 🏪')">Comprar en comercio local →</button>
+                </div>
+            </div>`
+          )
+          .join('')}
+        <div class="result-restart">
+            <button class="btn-restart" onclick="initQuiz()">🔄 Buscar otro regalo</button>
+        </div>`;
+      }
+
+      function qNext() {
+        const q = getQuestion(qStep, qAnswers);
+        if (!qAnswers[q.id]) return;
+        qStep++;
+        renderQuiz();
+      }
+      function qBack() {
+        if (qStep > 0) {
+          qStep--;
+          renderQuiz();
+        }
+      }
+    </script>
+  </body>
+</html>
